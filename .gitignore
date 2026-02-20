@@ -1,0 +1,5 @@
+node_modules/
+dist/
+dist-electron/
+
+# git rm -r --cached dist-electron to remove it from git tracking if it was previously added

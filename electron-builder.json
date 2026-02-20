@@ -1,0 +1,22 @@
+{
+  "appId": "com.lumin.pdfreader",
+  "productName": "Lumin PDF Reader",
+  "directories": {
+    "output": "dist-electron"
+  },
+  "files": [
+    "build/**/*",
+    "src/main/**/*",
+    "node_modules/pdfjs-dist/build/pdf.worker.js"
+  ],
+  "extraResources": [
+    {
+      "from": "node_modules/pdfjs-dist/build/pdf.worker.js",
+      "to": "pdf.worker.js"
+    }
+  ],
+  "win": {
+    "target": "nsis",
+    "icon": "assets/icon.ico"
+  }
+}

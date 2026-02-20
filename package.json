@@ -1,0 +1,57 @@
+{
+  "name": "lumin-pdf-reader",
+  "version": "1.0.0",
+  "description": "A premium PDF reader and annotation tool",
+  "main": "src/main/main.js",
+  "homepage": "./",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "electron:dev": "npm run build && electron .",
+    "electron:pack": "electron-builder --dir",
+    "dist": "npm run build && electron-builder",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.3",
+    "electron": "^40.1.0",
+    "electron-builder": "^26.7.0",
+    "vite": "^7.3.1"
+  },
+  "dependencies": {
+    "canvas": "^3.2.1",
+    "date-fns": "^4.1.0",
+    "lucide-react": "^0.563.0",
+    "pdfjs-dist": "^3.11.174",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-router-dom": "^7.13.0"
+  },
+  "build": {
+    "appId": "com.lumin.pdfreader",
+    "productName": "Lumin PDF Reader",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "build/**/*",
+      "src/main/**/*",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "node_modules/pdfjs-dist/build/pdf.worker.js",
+        "to": "pdf.worker.js"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}
